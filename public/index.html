@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ça cloche : signaler un problème sur le campus</title>
+  <meta name="description" content="Un problème à l’université ? Signale-le en trente secondes, avec un texte et une photo.">
+  <meta name="theme-color" content="#ffc72c">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="split">
+    <header class="affiche">
+      <div class="barre">
+        <a class="marque sonne" id="marque" href="/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9Z"/><path d="M10 19.5a2 2 0 0 0 4 0"/><path d="M12 3V2"/></svg>
+          Ça cloche
+        </a>
+        <a class="lien-profs" id="lien-profs" href="/profs">Espace profs</a>
+      </div>
+      <h1>Qu’est-ce qui cloche ?</h1>
+      <p class="accroche">Un truc cassé, une fuite, une salle glaciale : dis-le ici, ça prend trente secondes.</p>
+    </header>
+
+    <main class="zone-form">
+      <form class="feuille" id="form" novalidate>
+        <div class="champ">
+          <label for="texte">Décris le problème</label>
+          <textarea class="saisie" id="texte" name="text" maxlength="500" required
+            placeholder="Ex. : le vidéoprojecteur de la salle 204 ne s’allume plus"
+            aria-describedby="texte-alerte"></textarea>
+          <div class="sous-champ">
+            <span class="compteur" id="compteur">0 / 500</span>
+          </div>
+          <div class="alerte" id="texte-alerte" role="alert" hidden></div>
+        </div>
+
+        <div class="champ">
+          <span class="etiquette">Photo <span class="optionnel">(si tu peux)</span></span>
+          <input class="photo-input sr-only" type="file" id="photo" accept="image/*">
+          <label class="photo-zone" id="photo-zone" for="photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            <span><b>Ajouter une photo</b><span>Appareil photo ou galerie</span></span>
+          </label>
+          <div class="photo-apercu" id="photo-apercu" hidden>
+            <img id="photo-img" alt="Aperçu de la photo jointe">
+            <button class="btn" type="button" id="photo-retirer">Retirer la photo</button>
+          </div>
+          <div class="alerte" id="photo-alerte" role="alert" hidden></div>
+        </div>
+
+        <div class="champ">
+          <label for="lieu">Où ça ? <span class="optionnel">(facultatif)</span></label>
+          <input class="saisie" id="lieu" name="location" type="text" maxlength="60" autocomplete="off"
+            placeholder="Salle 204, bâtiment B, cafétéria…" aria-describedby="lieu-alerte">
+          <div class="alerte" id="lieu-alerte" role="alert" hidden></div>
+        </div>
+
+        <fieldset class="champ">
+          <legend>Type de problème <span class="optionnel" id="cat-auto" hidden>(choisi d’après ton texte)</span></legend>
+          <div class="puces" id="puces">
+            <label class="puce"><input type="radio" name="category" value="materiel"><span>Matériel</span></label>
+            <label class="puce"><input type="radio" name="category" value="sanitaires"><span>Sanitaires</span></label>
+            <label class="puce"><input type="radio" name="category" value="salles"><span>Salles</span></label>
+            <label class="puce"><input type="radio" name="category" value="informatique"><span>Wi-Fi et informatique</span></label>
+            <label class="puce"><input type="radio" name="category" value="proprete"><span>Propreté</span></label>
+            <label class="puce"><input type="radio" name="category" value="securite"><span>Sécurité</span></label>
+            <label class="puce"><input type="radio" name="category" value="autre"><span>Autre</span></label>
+          </div>
+        </fieldset>
+
+        <div class="alerte" id="form-alerte" role="alert" hidden></div>
+
+        <button class="btn btn-plein btn-large" type="submit" id="envoyer">Envoyer le signalement</button>
+        <p class="rassure">Sans compte et sans nom : ton signalement est anonyme.</p>
+      </form>
+
+      <section class="feuille merci" id="merci" tabindex="-1" hidden>
+        <div class="coche">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </div>
+        <h2>Signalement envoyé</h2>
+        <p>Merci. L’équipe du campus le voit dès maintenant et peut s’en occuper.</p>
+        <button class="btn btn-plein btn-large" type="button" id="recommencer">Signaler autre chose</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="/moderation.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

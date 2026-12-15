@@ -1,0 +1,14 @@
+{
+  "name": "ca-cloche",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Signalement rapide des problèmes sur le campus, avec un feed pour les profs.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
